@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.caissa.atlas</groupId>
+    <artifactId>atlas-langchain4j</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>atlas-langchain4j</name>
+    <description>LangChain4j learning and experiment skeleton</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- LangChain4j 核心与 BOM 版本 -->
+        <langchain4j.version>1.24.0</langchain4j.version>
+        <!-- 官方 starter 只发布 beta 版本，必须与 core 版本对齐为 1.24.0-beta34 -->
+        <langchain4j.spring.version>1.24.0-beta34</langchain4j.spring.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>dev.langchain4j</groupId>
+                <artifactId>langchain4j-bom</artifactId>
+                <version>${langchain4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- Web：提供 REST 接口能力 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- LangChain4j Spring Boot 核心 starter：AiServices 自动装配支持 -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-spring-boot-starter</artifactId>
+            <version>${langchain4j.spring.version}</version>
+        </dependency>
+
+        <!-- OpenAI 兼容协议接入：DeepSeek / 通义千问 compatible-mode / 智谱 GLM 等通用 -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-open-ai-spring-boot-starter</artifactId>
+            <version>${langchain4j.spring.version}</version>
+        </dependency>
+
+        <!--
+          HTTP 客户端实现：显式使用 JDK HttpClient。
+          原因：langchain4j 1.24.0-beta34 的 starter 默认装配 Spring RestClient，
+          该装配依赖 Spring Boot 3.4+ 才有的 org.springframework.boot.http.client.ClientHttpRequestFactoryBuilder，
+          与指定的 Spring Boot 3.2.5 parent 不兼容。AssistantConfig 中提供同名 Bean
+          openAiChatModelHttpClientBuilder（自动配置该 Bean 带 @ConditionalOnMissingBean(name=...)）
+          即可让其让位，改用 JDK HttpClient（见 README「版本适配说明」）。
+          版本由 langchain4j-bom 统一管理。
+        -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-http-client-jdk</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

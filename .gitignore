@@ -1,0 +1,26 @@
+# ---- 构建产物 ----
+target/
+build/
+out/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# ---- 本地私有配置（含真实 key，禁止提交）----
+application-local.yml
+**/application-local.yml
+
+# ---- 日志与系统文件 ----
+*.log
+logs/
+.DS_Store
