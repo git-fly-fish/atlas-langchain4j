@@ -24,3 +24,6 @@ application-local.yml
 *.log
 logs/
 .DS_Store
+
+# ---- 本地中间产物 ----
+temp/

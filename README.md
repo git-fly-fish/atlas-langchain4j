@@ -178,6 +178,46 @@ atlas-langchain4j/
         └── application-local.yml.example
 ```
 
+## 教程章节覆盖
+
+已按官方教程 <https://docs.langchain4j.dev/category/tutorials> 逐篇落地，共 24 章，每章一个独立 `ChapterNN*Controller`，端点统一挂在 `/api/**`（MCP Server 为 `/mcp`）。
+
+| 章节 | 主题 | 端点 |
+| --- | --- | --- |
+| 01 | Chat and Language Models | `/api/chat-models` |
+| 02 | Chat Memory | `/api/chat-memory` |
+| 03 | Model Parameters | `/api/model-parameters` |
+| 04 | Streaming | `/api/streaming` |
+| 05 | AI Services | `/api/ai-services` |
+| 06 | Tools（Function Calling） | `/api/tools` |
+| 07 | Structured Outputs | `/api/structured-outputs` |
+| 08 | Guardrails | `/api/guardrails` |
+| 09 | Classification | `/api/classification` |
+| 10 | RAG | `/api/rag` |
+| 11 | Image Models | `/api/image-models` |
+| 12 | Observability | `/api/observability` |
+| 13 | Agents | `/api/agents` |
+| 14 | Skills | `/api/skills` |
+| 15 | Model Routing | `/api/model-routing` |
+| 16 | MCP 客户端 | `/api/mcp` |
+| 17 | Testing（MockChatModel 单测） | `mvn test` |
+| 18 | Logging / 消息序列化 | `/api/logging-json` |
+| 19 | Java MCP Server | `POST /mcp` |
+| 20 | Embedding & Vector Stores | `/api/vector-stores` |
+| 21 | Logging / JSON 编解码 | `/api/logging-json` |
+| 22 | Reactive（Reactor） | `/api/reactive` |
+| 23 | Decision Making | `/api/decision` |
+| 24 | Evaluation | `/api/evaluation` |
+
+教程与代码的逐条映射、版本差异处理、**待补充项清单**见 [docs/TUTORIAL-NOTES.md](docs/TUTORIAL-NOTES.md)。
+
+### 无需 API Key 即可验证的章节
+
+- 第 19 章 MCP Server：`GET /mcp/info`、`POST /mcp`（`initialize` / `tools/list` / `tools/call`）
+- 第 20 章 向量库：`POST /api/vector-stores/ingest` → `POST /api/vector-stores/search`
+- 第 21 章 JSON 编解码：`POST /api/logging-json/json-roundtrip`
+- 第 24 章 评估（确定性指标）：`POST /api/evaluation/run-cases`
+
 ## 后续可扩展方向
 
 - Tool Calling：在 `ChatAssistant` 上加 `@Tool` 方法或 `AiServices.tools(...)`
